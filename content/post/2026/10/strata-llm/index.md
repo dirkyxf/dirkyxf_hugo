@@ -31,7 +31,7 @@ tags:
 
 解压文件后运行`START-HERE.bat`
 
-![1.png](https://imgbed.dirkyxf.ccwu.cc/file/ImageBed/blog/1791029002327.png)
+![1.png](https://img.dirkyxf.de/file/ImageBed/blog/1791029002327.png)
 * 检查硬件
   * 如果显卡有多张，也会让你选择
 * 模型参数
@@ -43,7 +43,7 @@ tags:
   * 是否要加载速度投影模型
 * 依赖运行的Python包
 
-![2.png](https://imgbed.dirkyxf.ccwu.cc/file/ImageBed/blog/1791029002106.png)
+![2.png](https://img.dirkyxf.de/file/ImageBed/blog/1791029002106.png)
 * 推理引擎
   * llama.cpp
   * Strata engine
@@ -52,34 +52,34 @@ tags:
   * 如果自己下载好了，可以直接放在对应路径下吗
   * 如果没有文件，代码会自自己下载（用的还是huggingface的代理，不错。不过速度有点慢。我从modelscope上下载好了放到这个文件夹里面的。）
 
-![3.png](https://imgbed.dirkyxf.ccwu.cc/file/ImageBed/blog/1791291425490.png)
+![3.png](https://img.dirkyxf.de/file/ImageBed/blog/1791291425490.png)
 
 开始准备MTP模型，要等待一直下载完。
 
-![4.png](https://imgbed.dirkyxf.ccwu.cc/file/ImageBed/blog/1791291441606.png)
+![4.png](https://img.dirkyxf.de/file/ImageBed/blog/1791291441606.png)
 
 写入Strata启动脚本。
 比如：KV cache, GPU张量并行，模型分层等。
 
-![5.png](https://imgbed.dirkyxf.ccwu.cc/file/ImageBed/blog/1791291449612.png)
+![5.png](https://img.dirkyxf.de/file/ImageBed/blog/1791291449612.png)
 
 开始启动服务，加载模型。需要耐心等待。
 等启动好后会提示浏览器打开http://127.0.0.1:8080
 
 打开网页后可以chat对话，monitor监控和查看推理硬件及软件信息。
 
-![6.png](https://imgbed.dirkyxf.ccwu.cc/file/ImageBed/blog/1791291450458.png)
-![7.png](https://imgbed.dirkyxf.ccwu.cc/file/ImageBed/blog/1791291454931.png)
+![6.png](https://img.dirkyxf.de/file/ImageBed/blog/1791291450458.png)
+![7.png](https://img.dirkyxf.de/file/ImageBed/blog/1791291454931.png)
 
 以上两张图是我两张5060Ti的GPU占用情况，基本已经占据到14+或15+GB显存了。（这个是我之前用llama.cpp无法分配成功的。）
 
-![10.png](https://imgbed.dirkyxf.ccwu.cc/file/ImageBed/blog/1791297368592.png)
+![10.png](https://img.dirkyxf.de/file/ImageBed/blog/1791297368592.png)
 
 上图是我让做了一个html游戏，可以看到输出速度可以达到75+tps, 在运行期间甚至可以达到100+的峰值。
 
 在此真的感叹开源的力量！！！
 
-![9.png](https://imgbed.dirkyxf.ccwu.cc/file/ImageBed/blog/1791291972611.png)
+![9.png](https://img.dirkyxf.de/file/ImageBed/blog/1791291972611.png)
 
 要关闭服务很简单，把命令行窗口关闭即可。
 下次启动的时候再运行`START-HERE.bat`即可。
