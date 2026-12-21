@@ -18,7 +18,7 @@
 [[social]]
     identifier = "twitter"
     name       = "Twitter"
-    url       = "https://x.com/freedomyxf"
+    url       = "https://x.com/dirkyxf"
 
     [social.params]
         icon = "brand-twitter"
