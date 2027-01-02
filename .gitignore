@@ -3,3 +3,7 @@ resources
 .hugo_build.lock
 .DS_Store
 assets/jsconfig.json
+.dev.vars
+.wrangler
+__pycache__/
+*.pyc

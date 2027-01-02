@@ -1,0 +1,11 @@
+# Copy to .dev.vars for `wrangler pages dev`; never commit real secrets.
+ADMIN_TOKEN=replace-with-openssl-rand-base64-32
+SESSION_SECRET=replace-with-another-random-secret
+GITHUB_TOKEN=github_pat_xxx
+GITHUB_REPO=dirkyxf/dirkyxf_hugo
+GITHUB_BRANCH=master
+IMAGE_BED_UPLOAD_URL=https://img.dirkyxf.de/upload
+IMAGE_BED_TOKEN=
+IMAGE_BED_AUTH_CODE=
+IMAGE_BED_FOLDER=ImageBed/blog
+IMAGE_BED_CHANNEL=
