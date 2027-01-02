@@ -10,7 +10,7 @@ import {
 } from './http.js';
 
 export const SESSION_COOKIE = 'blog_admin_session';
-export const SESSION_TTL = 7 * 24 * 60 * 60; // 7 days, seconds
+export const SESSION_TTL = 30 * 24 * 60 * 60; // 30 days, seconds
 
 const encoder = new TextEncoder();
 

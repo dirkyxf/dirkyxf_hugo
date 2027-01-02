@@ -50,7 +50,7 @@ export function loginHtml() {
 <body>
   <form class="card" id="login-form" autocomplete="off">
     <h1>博客后台</h1>
-    <p class="hint">请输入环境变量 <code>ADMIN_TOKEN</code> 中设置的访问令牌。登录状态会保存在本机的 HttpOnly Cookie 中。</p>
+    <p class="hint">请输入环境变量 <code>ADMIN_TOKEN</code> 中设置的访问令牌。登录状态会保存在本机的 HttpOnly Cookie 中；也可以收藏带 <code>#token=</code> 的链接自动登录（令牌只留在浏览器端）。</p>
     <label for="token">访问令牌</label>
     <input id="token" name="token" type="password" autocomplete="current-password" required autofocus>
     <button id="submit" type="submit">登录</button>
@@ -62,9 +62,7 @@ export function loginHtml() {
       var input = document.getElementById('token');
       var button = document.getElementById('submit');
       var error = document.getElementById('error');
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        var token = input.value.trim();
+      function submitToken(token) {
         if (!token) { error.textContent = '请输入令牌'; return; }
         button.disabled = true;
         error.textContent = '';
@@ -75,6 +73,9 @@ export function loginHtml() {
         }).then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
             if (!res.ok) throw new Error(data.error || '登录失败');
+            if (location.hash && history.replaceState) {
+              history.replaceState(null, '', location.pathname + location.search);
+            }
             location.reload();
           });
         }).catch(function (err) {
@@ -82,7 +83,28 @@ export function loginHtml() {
           button.disabled = false;
           input.select();
         });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        submitToken(input.value.trim());
       });
+
+      // 支持书签链接 /admin#token=<ADMIN_TOKEN> 自动登录。
+      // 用 hash 而不是 query，令牌不会出现在服务器访问日志里；
+      // 手动解析而不是 URLSearchParams，避免 base64 里的 '+' 被当成空格。
+      (function autoLogin() {
+        var hash = location.hash.replace(/^#/, '');
+        if (hash.indexOf('token=') !== 0) return;
+        var token = hash.slice(6);
+        try { token = decodeURIComponent(token); } catch (e) { /* keep raw */ }
+        if (!token) return;
+        input.value = token;
+        if (history.replaceState) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        submitToken(token);
+      })();
     })();
   </script>
 </body>
@@ -259,6 +281,11 @@ export function editorHtml() {
   <script>
     (function () {
       'use strict';
+
+      // 登录成功后清掉地址栏里可能残留的 #token=...
+      if (location.hash && location.hash.indexOf('#token=') === 0 && history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
 
       var $ = function (id) { return document.getElementById(id); };
       var KNOWN_KEYS = { title: 1, date: 1, slug: 1, description: 1, categories: 1, tags: 1, image: 1, draft: 1 };

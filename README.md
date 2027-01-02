@@ -104,6 +104,8 @@ SENSENOVA_API_KEY=... python3 daily_reddit_github_cards.py --date 2027-01-01
 - 保存时由服务端代理调用 GitHub Contents API 提交到 `master`，自动触发 Cloudflare Pages 重新构建；
 - 草稿可勾选 `draft: true`（不会出现在生产构建中）；新建文章直接提交到 `master`。
 
+登录方式：打开 `/admin` 输入 `ADMIN_TOKEN`，登录状态保存在 HttpOnly Cookie 中，有效期 30 天。也可以收藏书签链接 `https://blog.dirkyxf.de/admin#token=<ADMIN_TOKEN>`，页面会在浏览器端读取 `#token=` 自动登录并清除地址栏中的 hash（使用 hash 而不是 query，令牌不会出现在服务器访问日志里）。带 token 的链接不要发到公开场合。
+
 #### 需要的环境变量（Cloudflare Pages → Settings → Environment variables）
 
 建议在 Production（如需预览环境可同时配置 Preview）中添加，敏感项使用 Secret：
